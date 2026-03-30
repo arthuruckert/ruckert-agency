@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 
 const links = [
   ['#services', 'Serviços'],
   ['#results', 'Resultados'],
-  ['#cases', 'Cases'],
+  ['/cases', 'Cases'],
   ['#process', 'Processo'],
   ['#pricing', 'Planos'],
 ]
@@ -49,14 +50,25 @@ export default function Navbar() {
           {/* Desktop nav */}
           <nav style={{ display: 'flex', alignItems: 'center', gap: 32 }} className="desktop-nav">
             {links.map(([href, label]) => (
-              <a key={href} href={href} style={{
-                color: 'var(--muted)', fontSize: 13, fontWeight: 500,
-                textDecoration: 'none', letterSpacing: '0.05em', transition: 'color 0.2s',
-                position: 'relative',
-              }}
-                onMouseEnter={e => e.target.style.color = 'var(--text)'}
-                onMouseLeave={e => e.target.style.color = 'var(--muted)'}
-              >{label}</a>
+              href.startsWith('/') ? (
+                <Link key={href} to={href} style={{
+                  color: 'var(--muted)', fontSize: 13, fontWeight: 500,
+                  textDecoration: 'none', letterSpacing: '0.05em', transition: 'color 0.2s',
+                  position: 'relative',
+                }}
+                  onMouseEnter={e => e.target.style.color = 'var(--text)'}
+                  onMouseLeave={e => e.target.style.color = 'var(--muted)'}
+                >{label}</Link>
+              ) : (
+                <a key={href} href={href} style={{
+                  color: 'var(--muted)', fontSize: 13, fontWeight: 500,
+                  textDecoration: 'none', letterSpacing: '0.05em', transition: 'color 0.2s',
+                  position: 'relative',
+                }}
+                  onMouseEnter={e => e.target.style.color = 'var(--text)'}
+                  onMouseLeave={e => e.target.style.color = 'var(--muted)'}
+                >{label}</a>
+              )
             ))}
             <a href="#contato" style={{
               background: '#fff', color: '#000', padding: '9px 20px',
@@ -123,26 +135,49 @@ export default function Navbar() {
         }} />
 
         {links.map(([href, label], i) => (
-          <a
-            key={href}
-            href={href}
-            onClick={() => setOpen(false)}
-            style={{
-              color: 'var(--text)',
-              fontSize: 'clamp(28px, 6vw, 42px)',
-              fontWeight: 800,
-              letterSpacing: '-0.03em',
-              textDecoration: 'none',
-              padding: '10px 0',
-              opacity: open ? 1 : 0,
-              transform: open ? 'translateY(0)' : 'translateY(20px)',
-              transition: `opacity 0.4s ease ${0.15 + i * 0.06}s, transform 0.4s ease ${0.15 + i * 0.06}s, color 0.2s`,
-            }}
-            onMouseEnter={e => e.target.style.color = 'var(--accent)'}
-            onMouseLeave={e => e.target.style.color = 'var(--text)'}
-          >
-            {label}
-          </a>
+          href.startsWith('/') ? (
+            <Link
+              key={href}
+              to={href}
+              onClick={() => setOpen(false)}
+              style={{
+                color: 'var(--text)',
+                fontSize: 'clamp(28px, 6vw, 42px)',
+                fontWeight: 800,
+                letterSpacing: '-0.03em',
+                textDecoration: 'none',
+                padding: '10px 0',
+                opacity: open ? 1 : 0,
+                transform: open ? 'translateY(0)' : 'translateY(20px)',
+                transition: `opacity 0.4s ease ${0.15 + i * 0.06}s, transform 0.4s ease ${0.15 + i * 0.06}s, color 0.2s`,
+              }}
+              onMouseEnter={e => e.target.style.color = 'var(--accent)'}
+              onMouseLeave={e => e.target.style.color = 'var(--text)'}
+            >
+              {label}
+            </Link>
+          ) : (
+            <a
+              key={href}
+              href={href}
+              onClick={() => setOpen(false)}
+              style={{
+                color: 'var(--text)',
+                fontSize: 'clamp(28px, 6vw, 42px)',
+                fontWeight: 800,
+                letterSpacing: '-0.03em',
+                textDecoration: 'none',
+                padding: '10px 0',
+                opacity: open ? 1 : 0,
+                transform: open ? 'translateY(0)' : 'translateY(20px)',
+                transition: `opacity 0.4s ease ${0.15 + i * 0.06}s, transform 0.4s ease ${0.15 + i * 0.06}s, color 0.2s`,
+              }}
+              onMouseEnter={e => e.target.style.color = 'var(--accent)'}
+              onMouseLeave={e => e.target.style.color = 'var(--text)'}
+            >
+              {label}
+            </a>
+          )
         ))}
 
         {/* CTA */}

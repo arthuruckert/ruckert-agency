@@ -1,30 +1,29 @@
 import { useState } from 'react'
 
 const landingPages = [
-  { src: '/assets/img/ct/store1.jpg', label: 'Casa Tropical — E-commerce' },
+  { src: '/assets/img/ct/ysl_shelf.jpg', label: 'Casa Tropical × Saint Laurent' },
   { src: '/assets/img/bloom_2003_image-4-2.jpeg', label: 'Loum — Moda Feminina' },
-  { src: '/assets/img/ct/store3.jpg', label: 'Casa Tropical — Loja' },
+  { src: '/assets/img/ct/store5.jpg', label: 'Casa Tropical × YSL Clutch' },
   { src: '/assets/img/bloom_2004_image-4-3.jpeg', label: 'Loum — Coleção' },
-  { src: '/assets/img/ct/ysl_bags.jpg', label: 'Casa Tropical × YSL' },
+  { src: '/assets/img/ct/store4.jpg', label: 'Casa Tropical — E-commerce' },
   { src: '/assets/img/bloom_2005_image-4-4.jpeg', label: 'Loum — Lookbook' },
+  { src: '/assets/img/ct/store6.jpg', label: 'Casa Tropical — Loja' },
+  { src: '/assets/img/bloom_2002_image-4-1.jpeg', label: 'Loum — Blazer Aline' },
 ]
 
 const socialMedia = [
-  { src: '/assets/img/ct/store2.jpg', label: 'Casa Tropical — Feed' },
-  { src: '/assets/img/cases/orthoderme-p1.png', label: 'OrthoDerme — Social' },
-  { src: '/assets/img/negaozin.jpg', label: 'Negãozin — Creator' },
-  { src: '/assets/img/cases/uneworld-p1.png', label: 'Une World — Social' },
-  { src: '/assets/img/ct/ysl_event1.jpg', label: 'Casa Tropical × YSL Event' },
-  { src: '/assets/img/cases/seriabello-p2.png', label: 'Seria Bello & Vigano — Advocacia' },
-  { src: '/assets/img/bloom_2006_image-5-1.jpeg', label: 'Loum — Social' },
-  { src: '/assets/img/cases/nutrifit-p2.png', label: 'Marcos Portal — Nutrição' },
-  { src: '/assets/img/cases/orthoderme-p7.png', label: 'OrthoDerme — Conteúdo' },
-  { src: '/assets/img/ct/ysl_event2.jpg', label: 'Casa Tropical × YSL' },
-  { src: '/assets/img/cases/uneworld-p4.png', label: 'Une World — Destinos' },
-  { src: '/assets/img/cases/seriabello-p5.png', label: 'Seria Bello & Vigano — Feed' },
-  { src: '/assets/img/cases/nutrifit-p4.png', label: 'Marcos Portal — Conteúdo' },
-  { src: '/assets/img/cases/orthoderme-p3.png', label: 'OrthoDerme — Feed' },
-  { src: '/assets/img/cases/uneworld-p7.png', label: 'Une World — Viagens' },
+  { src: '/assets/img/cases/orthoderme-p2.png', label: 'OrthoDerme — Arte' },
+  { src: '/assets/img/cases/uneworld-p2.png', label: 'Une World — Institucional' },
+  { src: '/assets/img/cases/nutrifit-p4.png', label: 'Marcos Portal — Nutrição' },
+  { src: '/assets/img/cases/seriabello-p4.png', label: 'Seria Bello — Advocacia' },
+  { src: '/assets/img/cases/orthoderme-p5.png', label: 'OrthoDerme — Clínica' },
+  { src: '/assets/img/cases/uneworld-p5.png', label: 'Une World — Peru' },
+  { src: '/assets/img/cases/orthoderme-p4.png', label: 'OrthoDerme — Recovery' },
+  { src: '/assets/img/cases/uneworld-p6.png', label: 'Une World — Destinos' },
+  { src: '/assets/img/cases/seriabello-p3.png', label: 'Seria Bello — INSS' },
+  { src: '/assets/img/cases/orthoderme-p6.png', label: 'OrthoDerme — Boas-vindas' },
+  { src: '/assets/img/cases/nutrifit-p1.png', label: 'Marcos Portal — Conteúdo' },
+  { src: '/assets/img/cases/seriabello-p6.png', label: 'Seria Bello — Feed' },
 ]
 
 function ScrollRow({ items, direction = 'left', speed = 35, onImageClick }) {
@@ -50,7 +49,7 @@ function ScrollRow({ items, direction = 'left', speed = 35, onImageClick }) {
       }}>
         {doubled.map((item, i) => (
           <div key={i} style={{
-            width: 320, flexShrink: 0, borderRadius: 14, overflow: 'hidden',
+            width: 420, flexShrink: 0, borderRadius: 14, overflow: 'hidden',
             border: '1px solid var(--border)', background: 'var(--card)',
             transition: 'transform 0.3s, border-color 0.3s',
             cursor: 'pointer',
@@ -60,7 +59,7 @@ function ScrollRow({ items, direction = 'left', speed = 35, onImageClick }) {
             onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; e.currentTarget.style.borderColor = 'var(--border)' }}
             onClick={() => onImageClick(item)}
           >
-            <div style={{ aspectRatio: '16 / 10', overflow: 'hidden', position: 'relative' }}>
+            <div style={{ aspectRatio: '4 / 3', overflow: 'hidden', position: 'relative' }}>
               <img src={item.src} alt={item.label}
                 style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transition: 'transform 0.4s ease' }}
                 onError={e => { e.target.parentElement.style.background = 'var(--card2)' }}

@@ -1,35 +1,56 @@
 import { useState } from 'react'
 
-const prints = [
+const cases = [
   {
-    src: '/assets/img/image-8-1.png',
-    logo: '/assets/img/ks_logo.png',
-    label: 'KS Metais · CPL $1,50 · 381 leads em 30 dias',
-    tag: 'B2B · Lead Gen',
     brand: 'KS Metais',
-    metric: '↓79% CPL',
-    accent: '#22c55e',
+    tag: 'B2B · Lead Gen',
+    logo: '/assets/img/ks_logo.png',
     logoBg: '#f5f5f5',
+    accent: '#22c55e',
+    headline: '79% de redução no CPL em 30 dias.',
+    summary: 'Valmor chegou pagando $10 por lead no WhatsApp. Em 30 dias, reduzimos o CPL para $2,24 com criativos educativos e segmentação refinada.',
+    screenshot: '/assets/img/image-8-1.png',
+    metrics: [
+      { label: 'CPL Antes', value: '$10.00' },
+      { label: 'CPL Depois', value: '$2.24', highlight: true },
+      { label: 'Leads / mês', value: '381' },
+      { label: 'Investido', value: '$852' },
+    ],
+    badge: '↓79% CPL',
   },
   {
-    src: '/assets/img/bloom_2007_image-5-2.png',
-    logo: '/assets/img/bloom_2000_image-1-1.png',
-    label: 'Bloom → Loum · ROAS 19x · R$686K em conversões',
-    tag: 'E-commerce · Moda',
     brand: 'Bloom → Loum',
-    metric: 'ROAS 19x',
-    accent: '#8b5cf6',
+    tag: 'E-commerce · Moda',
+    logo: '/assets/img/bloom_2000_image-1-1.png',
     logoBg: '#593222',
+    accent: '#8b5cf6',
+    headline: 'ROAS 19x com R$686K em conversões.',
+    summary: 'Marca de moda feminina que passou por rebranding completo. Mantivemos ROAS 19x durante a transição, com R$686K em conversões diretas.',
+    screenshot: '/assets/img/bloom_2007_image-5-2.png',
+    metrics: [
+      { label: 'ROAS', value: '19x', highlight: true },
+      { label: 'Conversões', value: 'R$686K' },
+      { label: 'Mercados', value: 'BR + PT' },
+      { label: 'Período', value: '2 anos' },
+    ],
+    badge: 'ROAS 19x',
   },
   {
-    src: '/assets/img/ct/meta_manager.png',
-    logo: '/assets/img/image-5-1.png',
-    label: 'Casa Tropical · ROAS 6x · Conversão direta',
-    tag: 'Moda Premium',
     brand: 'Casa Tropical',
-    metric: 'ROAS 6x',
-    accent: '#ec4899',
+    tag: 'Moda Premium',
+    logo: '/assets/img/image-5-1.png',
     logoBg: '#e79388',
+    accent: '#ec4899',
+    headline: 'ROAS 6x + collab com Saint Laurent.',
+    summary: 'Marca premium que cresceu de 7K para 32K seguidores com tráfego pago estratégico. ROAS 6x com conversão direta e posicionamento que atraiu collab com Saint Laurent.',
+    screenshot: '/assets/img/ct/meta_manager.png',
+    metrics: [
+      { label: 'ROAS', value: '6x', highlight: true },
+      { label: 'Seguidores', value: '32K' },
+      { label: 'CPA', value: 'R$0,71' },
+      { label: 'Mercados', value: 'BR + PT' },
+    ],
+    badge: 'ROAS 6x',
   },
 ]
 
@@ -40,11 +61,10 @@ export default function ResultsProof() {
     <section style={{
       padding: '100px 32px',
       borderTop: '1px solid var(--border)',
-      background: 'var(--card)',
     }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+      <div style={{ maxWidth: 1000, margin: '0 auto' }}>
 
-        <div style={{ marginBottom: 64 }}>
+        <div style={{ textAlign: 'center', marginBottom: 72 }}>
           <p style={{
             fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase',
             color: 'var(--muted)', marginBottom: 16,
@@ -53,148 +73,160 @@ export default function ResultsProof() {
           </p>
           <h2 style={{
             fontSize: 'clamp(32px, 4vw, 48px)', fontWeight: 800,
-            letterSpacing: '-0.03em', maxWidth: 600,
+            letterSpacing: '-0.03em',
           }}>
-            Prints direto do Meta Ads Manager.
+            Prints direto do{' '}
+            <span style={{ color: 'var(--accent)' }}>Meta Ads Manager.</span>
           </h2>
           <p style={{
             fontSize: 15, color: 'var(--muted)', lineHeight: 1.6,
-            marginTop: 16, maxWidth: 480,
+            marginTop: 16,
           }}>
             Sem edição, sem filtro. Resultados reais de campanhas reais.
           </p>
         </div>
 
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-          gap: 20,
-        }}>
-          {prints.map((p, i) => (
+        {/* Stacked blocks */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+          {cases.map((c, i) => (
             <div
               key={i}
-              className="proof-card"
+              className="proof-block"
               style={{
-                background: 'var(--bg)',
-                border: '1px solid var(--border)',
-                borderRadius: 16,
+                background: 'var(--card)',
+                border: `1px solid ${c.accent}20`,
+                borderRadius: 20,
                 overflow: 'hidden',
-                cursor: 'pointer',
+                transition: 'border-color 0.3s, transform 0.3s',
               }}
-              onClick={() => setExpanded(i)}
             >
-              {/* Logo / brand header */}
+              {/* Header bar */}
               <div style={{
-                padding: '28px 24px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 16,
+                padding: '24px 32px',
+                display: 'flex', alignItems: 'center', gap: 16,
                 borderBottom: '1px solid var(--border)',
+                flexWrap: 'wrap',
               }}>
                 <div style={{
-                  width: 52, height: 52,
-                  borderRadius: 12,
-                  background: p.logoBg,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  overflow: 'hidden',
-                  flexShrink: 0,
+                  width: 48, height: 48, borderRadius: 12,
+                  background: c.logoBg,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  overflow: 'hidden', flexShrink: 0,
                 }}>
-                  <img
-                    src={p.logo}
-                    alt={p.brand}
-                    style={{
-                      width: '80%', height: '80%',
-                      objectFit: 'contain',
-                    }}
-                    onError={e => { e.target.style.display = 'none' }}
-                  />
+                  <img src={c.logo} alt={c.brand} style={{
+                    width: '75%', height: '75%', objectFit: 'contain',
+                  }} onError={e => { e.target.style.display = 'none' }} />
                 </div>
-                <div style={{ minWidth: 0 }}>
-                  <div style={{
-                    fontSize: 16, fontWeight: 800,
-                    color: 'var(--text)',
-                    fontFamily: "'Syne', sans-serif",
-                    letterSpacing: '-0.01em',
-                  }}>
-                    {p.brand}
+                <div style={{ minWidth: 0, flex: 1 }}>
+                  <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--text)', letterSpacing: '-0.01em' }}>
+                    {c.brand}
                   </div>
-                  <div style={{
-                    fontSize: 10, color: 'var(--muted)',
-                    letterSpacing: '0.08em', textTransform: 'uppercase',
-                    fontFamily: "'JetBrains Mono', monospace",
-                    marginTop: 2,
-                  }}>
-                    {p.tag}
+                  <div style={{ fontSize: 11, color: 'var(--muted)', letterSpacing: '0.06em', textTransform: 'uppercase', marginTop: 2 }}>
+                    {c.tag}
                   </div>
                 </div>
                 <div style={{
-                  marginLeft: 'auto',
-                  background: `${p.accent}15`,
-                  border: `1px solid ${p.accent}30`,
-                  borderRadius: 100,
-                  padding: '5px 12px',
-                  fontSize: 12, fontWeight: 800,
-                  color: p.accent,
+                  background: `${c.accent}15`,
+                  border: `1px solid ${c.accent}30`,
+                  borderRadius: 100, padding: '6px 16px',
+                  fontSize: 13, fontWeight: 800, color: c.accent,
                   fontFamily: "'JetBrains Mono', monospace",
                   letterSpacing: '-0.02em',
-                  whiteSpace: 'nowrap',
                 }}>
-                  {p.metric}
+                  {c.badge}
                 </div>
               </div>
 
-              {/* Meta Ads screenshot */}
-              <div style={{ padding: 12, position: 'relative' }}>
+              {/* Content: text left + screenshot right */}
+              <div style={{
+                display: 'grid',
+                gridTemplateColumns: '1fr 1fr',
+                gap: 0,
+              }} className="proof-block-content">
+                {/* Text side */}
                 <div style={{
-                  borderRadius: 10,
-                  overflow: 'hidden',
-                  border: '1px solid rgba(255,255,255,0.06)',
-                  position: 'relative',
+                  padding: '32px 32px',
+                  display: 'flex', flexDirection: 'column', justifyContent: 'center',
                 }}>
-                  <img
-                    src={p.src}
-                    alt={p.label}
-                    style={{
-                      width: '100%',
-                      display: 'block',
-                      opacity: 0.9,
-                    }}
-                    onError={e => { e.target.parentElement.style.display = 'none' }}
-                  />
-                  {/* Hover overlay */}
-                  <div className="proof-overlay" style={{
-                    position: 'absolute', inset: 0,
-                    background: 'rgba(0,0,0,0.4)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    opacity: 0, transition: 'opacity 0.3s ease',
+                  <h3 style={{
+                    fontSize: 'clamp(20px, 2.5vw, 28px)', fontWeight: 900,
+                    letterSpacing: '-0.03em', lineHeight: 1.15,
+                    marginBottom: 16, color: 'var(--text)',
                   }}>
-                    <div style={{
-                      display: 'flex', alignItems: 'center', gap: 8,
-                      background: 'rgba(255,255,255,0.12)',
-                      backdropFilter: 'blur(8px)',
-                      border: '1px solid rgba(255,255,255,0.2)',
-                      borderRadius: 100,
-                      padding: '8px 18px',
-                      fontSize: 12, fontWeight: 700,
-                      color: '#fff',
-                    }}>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M15 3h6v6" /><path d="M9 21H3v-6" />
-                        <path d="M21 3l-7 7" /><path d="M3 21l7-7" />
-                      </svg>
-                      Ver print completo
-                    </div>
+                    {c.headline}
+                  </h3>
+                  <p style={{
+                    fontSize: 14, color: 'var(--muted)', lineHeight: 1.7, marginBottom: 24,
+                  }}>
+                    {c.summary}
+                  </p>
+
+                  {/* Metric pills */}
+                  <div style={{
+                    display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10,
+                  }}>
+                    {c.metrics.map((m, j) => (
+                      <div key={j} style={{
+                        background: 'rgba(255,255,255,0.02)',
+                        border: '1px solid var(--border)',
+                        borderRadius: 10, padding: '12px 14px',
+                      }}>
+                        <div style={{
+                          fontSize: 10, color: 'var(--muted)',
+                          letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 4,
+                        }}>{m.label}</div>
+                        <div style={{
+                          fontSize: 20, fontWeight: 900, letterSpacing: '-0.03em',
+                          color: m.highlight ? c.accent : 'var(--text)',
+                        }}>{m.value}</div>
+                      </div>
+                    ))}
                   </div>
                 </div>
-              </div>
 
-              {/* Description */}
-              <div style={{ padding: '4px 16px 18px' }}>
-                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.5 }}>
-                  {p.label}
-                </p>
+                {/* Screenshot side */}
+                <div
+                  style={{
+                    padding: 20,
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    background: `linear-gradient(135deg, ${c.accent}08 0%, transparent 100%)`,
+                    cursor: 'pointer',
+                    position: 'relative',
+                  }}
+                  onClick={() => setExpanded(i)}
+                >
+                  <div style={{
+                    borderRadius: 12, overflow: 'hidden',
+                    border: '1px solid rgba(255,255,255,0.06)',
+                    boxShadow: `0 8px 32px ${c.accent}10`,
+                    maxHeight: 320,
+                  }}>
+                    <img
+                      src={c.screenshot}
+                      alt={c.brand}
+                      style={{
+                        width: '100%', display: 'block', objectFit: 'cover',
+                        maxHeight: 320,
+                      }}
+                      onError={e => { e.target.parentElement.style.display = 'none' }}
+                    />
+                  </div>
+                  {/* Expand hint */}
+                  <div style={{
+                    position: 'absolute', bottom: 28, right: 28,
+                    width: 36, height: 36, borderRadius: 10,
+                    background: 'rgba(0,0,0,0.5)',
+                    backdropFilter: 'blur(8px)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    border: '1px solid rgba(255,255,255,0.1)',
+                    opacity: 0.7, transition: 'opacity 0.2s',
+                  }}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M15 3h6v6" /><path d="M9 21H3v-6" />
+                      <path d="M21 3l-7 7" /><path d="M3 21l7-7" />
+                    </svg>
+                  </div>
+                </div>
               </div>
             </div>
           ))}
@@ -212,7 +244,7 @@ export default function ResultsProof() {
             display: 'flex', flexDirection: 'column',
             alignItems: 'center', justifyContent: 'center',
             padding: 24, cursor: 'pointer',
-            animation: 'lightboxIn 0.3s ease',
+            animation: 'proofLightboxIn 0.3s ease',
           }}
           onClick={() => setExpanded(null)}
         >
@@ -233,45 +265,26 @@ export default function ResultsProof() {
             </svg>
           </button>
 
-          {/* Brand label */}
-          <div style={{
-            marginBottom: 20,
-            display: 'flex', alignItems: 'center', gap: 12,
-          }}>
+          <div style={{ marginBottom: 20, display: 'flex', alignItems: 'center', gap: 12 }}>
             <div style={{
               width: 36, height: 36, borderRadius: 8,
-              background: prints[expanded].logoBg,
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              overflow: 'hidden',
+              background: cases[expanded].logoBg,
+              display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
             }}>
-              <img
-                src={prints[expanded].logo}
-                alt=""
-                style={{ width: '80%', height: '80%', objectFit: 'contain' }}
-              />
+              <img src={cases[expanded].logo} alt="" style={{ width: '75%', height: '75%', objectFit: 'contain' }} />
             </div>
+            <span style={{ fontSize: 18, fontWeight: 700, color: 'var(--text)' }}>{cases[expanded].brand}</span>
             <span style={{
-              fontSize: 18, fontWeight: 700, color: 'var(--text)',
-              fontFamily: "'Syne', sans-serif",
-            }}>
-              {prints[expanded].brand}
-            </span>
-            <span style={{
-              fontSize: 10, fontWeight: 700, letterSpacing: '0.1em',
-              textTransform: 'uppercase', color: prints[expanded].accent,
-              background: `${prints[expanded].accent}15`,
-              border: `1px solid ${prints[expanded].accent}30`,
+              fontSize: 12, fontWeight: 800, color: cases[expanded].accent,
+              background: `${cases[expanded].accent}15`,
+              border: `1px solid ${cases[expanded].accent}30`,
               padding: '4px 12px', borderRadius: 100,
-              fontFamily: "'JetBrains Mono', monospace",
-            }}>
-              {prints[expanded].tag}
-            </span>
+            }}>{cases[expanded].badge}</span>
           </div>
 
-          {/* Full screenshot */}
           <img
-            src={prints[expanded].src}
-            alt={prints[expanded].label}
+            src={cases[expanded].screenshot}
+            alt={cases[expanded].brand}
             style={{
               maxHeight: '75vh', maxWidth: '90vw',
               objectFit: 'contain', borderRadius: 12,
@@ -280,30 +293,25 @@ export default function ResultsProof() {
             }}
             onClick={e => e.stopPropagation()}
           />
-
-          <p style={{
-            marginTop: 20, fontSize: 14,
-            color: 'var(--muted)', textAlign: 'center',
-          }}>
-            {prints[expanded].label}
-          </p>
         </div>
       )}
 
       <style>{`
-        @keyframes lightboxIn {
+        @keyframes proofLightboxIn {
           from { opacity: 0; }
           to { opacity: 1; }
         }
-        .proof-card {
+        .proof-block {
           transition: border-color 0.3s, transform 0.3s;
         }
-        .proof-card:hover {
-          border-color: rgba(255,255,255,0.15) !important;
-          transform: translateY(-3px);
+        .proof-block:hover {
+          transform: translateY(-2px);
+          border-color: rgba(255,255,255,0.12) !important;
         }
-        .proof-card:hover .proof-overlay {
-          opacity: 1 !important;
+        @media (max-width: 768px) {
+          .proof-block-content {
+            grid-template-columns: 1fr !important;
+          }
         }
       `}</style>
     </section>

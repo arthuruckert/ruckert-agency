@@ -1,10 +1,35 @@
 const MAILTO = 'mailto:pe.ruckert@gmail.com?subject=Proposta%20%C2%B7%20Meta%20Ads&body=Olá%20equipe%20Rückert%2C%0A%0AGostaria%20de%20conversar%20sobre%20um%20projeto.%0A%0AMeu%20nome%3A%0AMinha%20empresa%3A%0ADescrição%3A%0A%0AAguardo%20retorno!'
 
+const heroLogos = [
+  { src: '/assets/img/ks_logo.png', name: 'KS Metais' },
+  { src: '/assets/img/image-10-1.png', name: 'Pick My Brain' },
+  { src: '/assets/img/image-15-1.png', name: 'MOSSY' },
+  { src: '/assets/img/image-19-1.png', name: 'Traffic Raptors' },
+  { src: '/assets/img/image-21-1.png', name: 'Rotoplast' },
+  { src: '/assets/img/image-5-1.png', name: 'Casa Tropical' },
+  { src: '/assets/img/bloom_2000_image-1-1.png', name: 'Bloom → Loum' },
+  { src: '/assets/img/negaozin.jpg', name: 'Negãozin', round: true },
+  { src: '/assets/img/logos/minas-brasil.png', name: 'Drogaria Minas-Brasil' },
+  { src: '/assets/img/logos/neon-custom.png', name: 'Neon Custom' },
+  { src: '/assets/img/logos/fluvimar.png', name: 'Fluvimar' },
+  { src: '/assets/img/logos/orthoderme.png', name: 'OrthoDerme' },
+  { src: '/assets/img/logos/biominas.png', name: 'Laboratório Biominas' },
+  { src: '/assets/img/logos/quemfornece.png', name: 'QuemFornece' },
+  { src: '/assets/img/logos/satin-naturel.png', name: 'Satin Naturel' },
+  { src: '/assets/img/logos/interbrax.png', name: 'Interbrax' },
+  { src: '/assets/img/logos/rhla.png', name: 'RHLA Construtora' },
+  { src: '/assets/img/logos/asianbrax.png', name: 'Asianbrax' },
+  { src: '/assets/img/logos/impresilk.png', name: 'Impresilk' },
+  { src: '/assets/img/logos/uneworld.png', name: 'Une World Viagens' },
+  { src: '/assets/img/logos/souprev.png', name: 'Souprev' },
+  { src: '/assets/img/logos/cris-rabaioli.png', name: 'Cris Rabaioli' },
+]
+
 export default function Hero() {
   return (
     <section className="scanlines" style={{
-      minHeight: '100vh', display: 'flex', alignItems: 'center',
-      padding: '120px 32px 80px',
+      minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+      padding: '120px 32px 60px',
       position: 'relative',
       overflow: 'hidden',
     }}>
@@ -68,7 +93,7 @@ export default function Hero() {
       </div>
 
       <div style={{ maxWidth: 1200, margin: '0 auto', width: '100%', position: 'relative', zIndex: 2 }}>
-        <div style={{ maxWidth: 780 }}>
+        <div style={{ maxWidth: 940 }}>
 
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: 8,
@@ -88,18 +113,17 @@ export default function Hero() {
             lineHeight: 1.0, letterSpacing: '-0.04em', color: 'var(--text)',
             marginBottom: 28,
           }}>
-            Leads qualificados{' '}
-            <span className="glow-text" style={{ color: 'var(--accent)' }}>via Meta Ads.</span>
+            Unimos <span className="glow-text" style={{ color: 'var(--accent)', fontStyle: 'italic' }}>engenharia de dados</span> e{' '}
+            <span className="glow-text" style={{ color: 'var(--accent)', fontStyle: 'italic' }}>trafego pago</span> para gerar crescimento previsivel.
           </h1>
 
           <p style={{
             fontSize: 'clamp(16px, 2vw, 19px)', color: 'var(--muted)',
-            lineHeight: 1.7, maxWidth: 560, marginBottom: 48,
+            lineHeight: 1.7, maxWidth: 600, marginBottom: 48,
             fontWeight: 300,
           }}>
-            Agência especializada em geração de leads para B2B, e-commerce e SaaS.
-            4+ anos de operação, 50+ marcas atendidas no Brasil, EUA e Europa.
-            Reduzimos seu CPL e entregamos leads que realmente convertem.
+            <strong style={{ color: 'var(--text)', fontWeight: 600 }}>150+ marcas atendidas no Brasil, EUA e Europa.</strong>{' '}
+            Geracao de leads qualificados com Meta Ads para B2B, e-commerce e SaaS — com custo controlado e resultado rastreavel.
           </p>
 
           <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
@@ -174,7 +198,7 @@ export default function Hero() {
                 </div>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: 'var(--muted)' }}>
-                <span>Trusted by <span style={{ color: 'var(--text)', fontWeight: 700 }}>50+ brands</span></span>
+                <span>Trusted by <span style={{ color: 'var(--text)', fontWeight: 700 }}>150+ brands</span></span>
                 <span style={{ color: 'var(--border)' }}>|</span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
@@ -186,33 +210,58 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Metrics strip with mono font */}
-          <div style={{
-            marginTop: 72, paddingTop: 40,
-            borderTop: '1px solid var(--border)',
-            display: 'flex', gap: 48, flexWrap: 'wrap',
-          }}>
-            {[
-              ['$200K+', 'Adspend gerenciado/mês'],
-              ['↓79%', 'Redução de CPL — KS Metais'],
-              ['50+', 'Marcas parceiras'],
-              ['ROAS 19x', 'Bloom → Loum'],
-            ].map(([val, label]) => (
-              <div key={label}>
-                <div style={{
-                  fontSize: 26, fontWeight: 700, letterSpacing: '-0.02em',
-                  color: 'var(--accent)',
-                  fontFamily: "'JetBrains Mono', monospace",
-                  textShadow: '0 0 25px rgba(34,197,94,0.2)',
-                }}>{val}</div>
-                <div style={{ fontSize: 11, color: 'var(--muted)', letterSpacing: '0.06em', marginTop: 6, textTransform: 'uppercase' }}>{label}</div>
-              </div>
-            ))}
-          </div>
+        </div>
+      </div>
+
+      {/* Logo marquee — full-width below hero content */}
+      <div style={{
+        width: '100%', position: 'relative', zIndex: 2,
+        marginTop: 60,
+        overflow: 'hidden',
+        maskImage: 'linear-gradient(90deg, transparent, black 8%, black 92%, transparent)',
+        WebkitMaskImage: 'linear-gradient(90deg, transparent, black 8%, black 92%, transparent)',
+      }}>
+        <div className="hero-logo-marquee" style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 'clamp(40px, 5vw, 72px)',
+          width: 'max-content',
+        }}>
+          {[...heroLogos, ...heroLogos, ...heroLogos, ...heroLogos].map((l, i) => (
+            <img
+              key={i}
+              src={l.src}
+              alt={l.name}
+              style={{
+                height: l.round ? 44 : 'clamp(24px, 3vw, 40px)',
+                width: l.round ? 44 : 'auto',
+                maxWidth: 130,
+                objectFit: l.round ? 'cover' : 'contain',
+                borderRadius: l.round ? '50%' : 0,
+                flexShrink: 0,
+                filter: 'grayscale(1) brightness(1.5)',
+                opacity: 0.35,
+                transition: 'all 0.3s ease',
+              }}
+              onError={e => { e.target.style.display = 'none' }}
+              onMouseEnter={e => { e.currentTarget.style.filter = 'grayscale(0) brightness(1)'; e.currentTarget.style.opacity = '1' }}
+              onMouseLeave={e => { e.currentTarget.style.filter = 'grayscale(1) brightness(1.5)'; e.currentTarget.style.opacity = '0.35' }}
+            />
+          ))}
         </div>
       </div>
 
       <style>{`
+        @keyframes heroLogoScroll {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        .hero-logo-marquee {
+          animation: heroLogoScroll 35s linear infinite;
+        }
+        .hero-logo-marquee:hover {
+          animation-play-state: paused;
+        }
         @keyframes float1 {
           0%, 100% { transform: translate(0, 0) scale(1); }
           33% { transform: translate(30px, -40px) scale(1.05); }

@@ -23,75 +23,143 @@ const logos = [
   { src: '/assets/img/logos/cris-rabaioli.png', name: 'Cris Rabaioli' },
 ]
 
+function LogoMarquee({ items, direction = 'left', duration = 30 }) {
+  const repeated = [...items, ...items, ...items, ...items]
+  return (
+    <div style={{
+      overflow: 'hidden',
+      maskImage: 'linear-gradient(90deg, transparent, black 5%, black 95%, transparent)',
+      WebkitMaskImage: 'linear-gradient(90deg, transparent, black 5%, black 95%, transparent)',
+    }}>
+      <div
+        className={`logo-marquee logo-marquee-${direction}`}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 'clamp(40px, 5vw, 72px)',
+          width: 'max-content',
+          animationDuration: `${duration}s`,
+        }}
+      >
+        {repeated.map((l, i) => (
+          <img
+            key={i}
+            src={l.src}
+            alt={l.name}
+            className="logo-marquee-img"
+            style={{
+              height: l.round ? 48 : 'clamp(28px, 3.5vw, 44px)',
+              width: l.round ? 48 : 'auto',
+              maxWidth: 140,
+              objectFit: l.round ? 'cover' : 'contain',
+              borderRadius: l.round ? '50%' : 0,
+              flexShrink: 0,
+            }}
+            onError={e => { e.target.style.display = 'none' }}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export default function LogoBar() {
   return (
     <section style={{
-      padding: '64px 32px',
-      borderTop: '1px solid var(--border)',
+      padding: '100px 0 80px',
+      overflow: 'hidden',
+      position: 'relative',
     }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-        <p style={{
-          fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase',
-          color: 'var(--subtle)', textAlign: 'center', marginBottom: 40,
-        }}>
-          Marcas que confiaram no trabalho
-        </p>
-
+      {/* Aurora background */}
+      <div style={{
+        position: 'absolute', inset: 0, pointerEvents: 'none',
+      }}>
         <div style={{
-          display: 'flex',
-          justifyContent: 'center',
-          flexWrap: 'wrap',
-          gap: 10,
+          position: 'absolute',
+          width: '130%', height: '130%',
+          top: '-15%', left: '-15%',
+          background: `
+            radial-gradient(ellipse 40% 50% at 30% 50%, rgba(34,197,94,0.06) 0%, transparent 70%),
+            radial-gradient(ellipse 35% 45% at 70% 40%, rgba(249,115,22,0.05) 0%, transparent 70%),
+            radial-gradient(ellipse 30% 40% at 50% 60%, rgba(168,85,247,0.04) 0%, transparent 70%)
+          `,
+          filter: 'blur(60px)',
+        }} />
+      </div>
+
+      {/* Content */}
+      <div style={{
+        textAlign: 'center', padding: '0 32px', marginBottom: 56,
+        position: 'relative', zIndex: 1,
+      }}>
+        <h2 style={{
+          fontSize: 'clamp(36px, 6vw, 72px)', fontWeight: 900,
+          letterSpacing: '-0.04em', lineHeight: 1.05,
+          marginBottom: 20,
+          textTransform: 'uppercase',
+          fontStyle: 'italic',
         }}>
-          {logos.map((l, i) => (
-            <div
-              key={i}
-              className="logo-card"
-              style={{
-                width: 148,
-                height: 68,
-                borderRadius: 10,
-                background: 'rgba(255,255,255,0.05)',
-                border: '1px solid rgba(255,255,255,0.06)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                overflow: 'hidden',
-                cursor: 'default',
-              }}
-            >
-              <img
-                src={l.src}
-                alt={l.name}
-                className="logo-img"
-                style={{
-                  width: l.round ? 40 : '68%',
-                  height: l.round ? 40 : '68%',
-                  objectFit: l.round ? 'cover' : 'contain',
-                  borderRadius: l.round ? '50%' : 0,
-                }}
-                onError={e => { e.target.parentElement.style.display = 'none' }}
-              />
-            </div>
-          ))}
-        </div>
+          Deixamos de lado<br />o "achismo".
+        </h2>
+        <p style={{
+          fontSize: 'clamp(15px, 1.8vw, 19px)', color: 'var(--muted)',
+          lineHeight: 1.6, maxWidth: 560, margin: '0 auto 32px',
+        }}>
+          Unimos <strong style={{ color: 'var(--text)' }}>engenharia de dados</strong> e{' '}
+          <strong style={{ color: 'var(--text)' }}>trafego pago</strong> para
+          gerar crescimento previsivel no seu negocio.
+        </p>
+        <a href="#contato" style={{
+          display: 'inline-block',
+          padding: '14px 36px',
+          borderRadius: 100,
+          border: '1px solid rgba(255,255,255,0.15)',
+          color: 'var(--text)',
+          fontSize: 14, fontWeight: 600,
+          textDecoration: 'none',
+          transition: 'all 0.3s',
+        }}
+          onMouseEnter={e => {
+            e.currentTarget.style.borderColor = 'var(--accent)'
+            e.currentTarget.style.color = 'var(--accent)'
+          }}
+          onMouseLeave={e => {
+            e.currentTarget.style.borderColor = 'rgba(255,255,255,0.15)'
+            e.currentTarget.style.color = 'var(--text)'
+          }}
+        >
+          Entre em contato
+        </a>
+      </div>
+
+      {/* Logo marquee — single row, big logos, no cards */}
+      <div style={{ position: 'relative', zIndex: 1 }}>
+        <LogoMarquee items={logos} direction="left" duration={35} />
       </div>
 
       <style>{`
-        .logo-card {
+        @keyframes logoMarqueeLeft {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        @keyframes logoMarqueeRight {
+          0% { transform: translateX(-50%); }
+          100% { transform: translateX(0); }
+        }
+        .logo-marquee {
+          will-change: transform;
+          animation-timing-function: linear;
+          animation-iteration-count: infinite;
+        }
+        .logo-marquee-left { animation-name: logoMarqueeLeft; }
+        .logo-marquee-right { animation-name: logoMarqueeRight; }
+        .logo-marquee:hover { animation-play-state: paused; }
+        .logo-marquee-img {
+          filter: grayscale(1) brightness(1.5);
+          opacity: 0.4;
           transition: all 0.3s ease;
         }
-        .logo-card .logo-img {
-          filter: grayscale(1) brightness(0.7);
-          opacity: 0.6;
-          transition: all 0.3s ease;
-        }
-        .logo-card:hover {
-          border-color: rgba(255,255,255,0.15) !important;
-          transform: translateY(-2px);
-          background: rgba(255,255,255,0.08) !important;
-        }
-        .logo-card:hover .logo-img {
+        .logo-marquee-img:hover {
           filter: grayscale(0) brightness(1);
           opacity: 1;
         }

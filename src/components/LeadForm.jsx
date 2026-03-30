@@ -91,11 +91,48 @@ export default function LeadForm() {
         padding: '80px 32px',
         background: 'linear-gradient(180deg, var(--bg) 0%, var(--card) 100%)',
         borderBottom: '1px solid var(--border)',
+        position: 'relative',
+        overflow: 'hidden',
       }}>
+        {/* Aurora bg */}
+        <div style={{
+          position: 'absolute', inset: 0, pointerEvents: 'none',
+        }}>
+          <div style={{
+            position: 'absolute',
+            width: '120%', height: '120%',
+            top: '-10%', left: '-10%',
+            background: `
+              radial-gradient(ellipse 35% 45% at 25% 40%, rgba(34,197,94,0.06) 0%, transparent 70%),
+              radial-gradient(ellipse 30% 40% at 75% 60%, rgba(168,85,247,0.04) 0%, transparent 70%),
+              radial-gradient(ellipse 25% 35% at 60% 30%, rgba(249,115,22,0.04) 0%, transparent 70%)
+            `,
+            filter: 'blur(60px)',
+          }} />
+        </div>
+
+        {/* Section title */}
+        <h2 style={{
+          fontSize: 'clamp(32px, 5vw, 56px)',
+          fontWeight: 400,
+          letterSpacing: '-0.03em',
+          textAlign: 'center',
+          marginBottom: 56,
+          maxWidth: 700,
+          margin: '0 auto 56px',
+          position: 'relative',
+          zIndex: 1,
+          fontStyle: 'italic',
+        }}>
+          Vamos escalar sua marca
+        </h2>
+
         <div style={{
           maxWidth: 1200, margin: '0 auto',
           display: 'flex', gap: 56, alignItems: 'flex-start',
           flexWrap: 'wrap',
+          position: 'relative',
+          zIndex: 1,
         }}>
 
           {/* LEFT — Form */}

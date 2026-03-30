@@ -1,25 +1,50 @@
-const testimonials = [
+const videoTestimonials = [
   {
-    photo: '/assets/img/image-8-2.jpg',
-    quote: 'Arthur entendeu o nosso negócio, identificou onde estávamos perdendo dinheiro e entregou resultados reais em poucas semanas. O CPL caiu mais de 79% e a qualidade dos leads melhorou muito.',
-    author: 'Valmor Arenhart',
-    role: 'Fundador · KS Metais',
-    metric: '↓79% CPL',
+    vimeoId: '1176417772',
+    caption: '"foi GAME CHANGER total"',
+    name: 'Valmor Arenhart',
+    brand: 'KS Metais',
   },
   {
-    photo: '/assets/img/ct/founder_white.png',
-    quote: 'As campanhas trouxeram o crescimento que precisávamos — tanto em audiência quanto em vendas. O ROAS de 6x superou nossas expectativas.',
-    author: 'Fundadora',
-    role: 'Casa Tropical',
-    metric: 'ROAS 6x',
-  },
-  {
-    quote: 'De zero a 500 assinaturas pagas em poucos meses. O Arthur trouxe uma estratégia de funil que nos colocou no mapa em 3 mercados internacionais.',
-    author: 'Founder',
-    role: 'Pick My Brain · AI SaaS',
-    metric: '0 → 500',
+    vimeoId: '1175273109',
+    caption: '"os resultados superaram tudo"',
+    name: 'Fundadora',
+    brand: 'Casa Tropical',
   },
 ]
+
+const textTestimonials = [
+  {
+    quote: 'Arthur entendeu o nosso negocio, identificou onde estavamos perdendo dinheiro e entregou resultados reais em poucas semanas. O CPL caiu mais de 79%.',
+    author: 'Valmor Arenhart',
+    role: 'Fundador · KS Metais',
+    photo: '/assets/img/image-8-2.jpg',
+  },
+  {
+    quote: 'Time analitico, com discussoes de alto nivel e que saem do basico das agencias tradicionais. Entrega real.',
+    author: 'Fundadora',
+    role: 'Casa Tropical',
+    photo: '/assets/img/ct/founder_white.png',
+  },
+  {
+    quote: 'De zero a 500 assinaturas pagas. A Ruckert trouxe uma estrategia de funil que nos colocou no mapa em 3 mercados internacionais.',
+    author: 'Founder',
+    role: 'Pick My Brain · AI SaaS',
+    photo: null,
+  },
+]
+
+function Stars() {
+  return (
+    <div style={{ display: 'flex', gap: 3, marginBottom: 16 }}>
+      {[1,2,3,4,5].map(n => (
+        <svg key={n} width="16" height="16" viewBox="0 0 24 24" fill="#facc15" stroke="none">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+      ))}
+    </div>
+  )
+}
 
 export default function Testimonials() {
   return (
@@ -29,98 +54,171 @@ export default function Testimonials() {
     }}>
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
 
-        <div style={{ marginBottom: 64 }}>
-          <p style={{
-            fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase',
-            color: 'var(--muted)', marginBottom: 16,
-          }}>
-            Depoimentos
-          </p>
-          <h2 style={{
-            fontSize: 'clamp(32px, 4vw, 48px)', fontWeight: 800,
-            letterSpacing: '-0.03em', maxWidth: 600,
-          }}>
-            Quem trabalhou, recomenda.
-          </h2>
-        </div>
-
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-          gap: 24,
+        {/* Header */}
+        <h2 style={{
+          fontSize: 'clamp(28px, 4vw, 48px)',
+          fontWeight: 400, letterSpacing: '-0.02em',
+          textAlign: 'center', marginBottom: 56,
         }}>
-          {testimonials.map((t, i) => (
-            <div
-              key={i}
-              style={{
-                background: 'var(--card)',
+          O que nossos <strong style={{ fontWeight: 900, fontStyle: 'italic' }}>parceiros</strong> estao dizendo
+        </h2>
+
+        {/* Big container card */}
+        <div style={{
+          background: 'var(--card)',
+          border: '1px solid var(--border)',
+          borderRadius: 20,
+          padding: 'clamp(24px, 3vw, 40px)',
+        }}>
+          {/* Grid: videos + text cards */}
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+            gap: 16,
+            marginBottom: 24,
+          }} className="testimonial-grid">
+            {/* Video cards */}
+            {videoTestimonials.map((v, i) => (
+              <div key={i} style={{
+                borderRadius: 14, overflow: 'hidden',
+                position: 'relative', aspectRatio: '9/14',
+                background: '#0a0a0a',
                 border: '1px solid var(--border)',
-                borderRadius: 12,
-                padding: '36px 32px',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                transition: 'background 0.2s',
-              }}
-              onMouseEnter={e => e.currentTarget.style.background = 'var(--card2)'}
-              onMouseLeave={e => e.currentTarget.style.background = 'var(--card)'}
-            >
-              <div>
+                maxHeight: 380,
+              }}>
+                <iframe
+                  src={`https://player.vimeo.com/video/${v.vimeoId}?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1&background=1`}
+                  style={{
+                    position: 'absolute', inset: 0,
+                    width: '100%', height: '100%', border: 'none',
+                  }}
+                  allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+                  allowFullScreen
+                  title={v.name}
+                />
+                {/* Caption overlay */}
                 <div style={{
-                  display: 'inline-block',
-                  background: 'rgba(255,255,255,0.06)',
-                  border: '1px solid rgba(255,255,255,0.1)',
-                  color: 'var(--accent)',
-                  fontSize: 12, fontWeight: 700,
-                  padding: '4px 12px', borderRadius: 100,
-                  marginBottom: 20,
-                  fontFamily: "'JetBrains Mono', monospace",
+                  position: 'absolute', bottom: 0, left: 0, right: 0,
+                  background: 'linear-gradient(transparent, rgba(0,0,0,0.85))',
+                  padding: '40px 16px 16px',
+                  zIndex: 2,
                 }}>
-                  {t.metric}
-                </div>
-
-                <p style={{
-                  fontSize: 15, color: 'var(--text)', lineHeight: 1.65,
-                  fontStyle: 'italic', marginBottom: 28,
-                }}>
-                  "{t.quote}"
-                </p>
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                {t.photo ? (
-                  <img
-                    src={t.photo}
-                    alt={t.author}
-                    style={{
-                      width: 44, height: 44, borderRadius: '50%',
-                      objectFit: 'cover', flexShrink: 0,
-                    }}
-                    onError={e => { e.target.style.display = 'none' }}
-                  />
-                ) : (
-                  <div style={{
-                    width: 44, height: 44, borderRadius: '50%', flexShrink: 0,
-                    background: 'rgba(255,255,255,0.08)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: 18, fontWeight: 700, color: 'var(--accent)',
+                  <p style={{
+                    fontSize: 12, color: '#fff', fontWeight: 600,
+                    lineHeight: 1.4,
                   }}>
-                    {t.author[0]}
-                  </div>
-                )}
+                    {v.caption}
+                  </p>
+                  <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.5)', marginTop: 4 }}>
+                    {v.name}, {v.brand}
+                  </p>
+                </div>
+                {/* Play icon */}
+                <div style={{
+                  position: 'absolute', top: '50%', left: '50%',
+                  transform: 'translate(-50%, -50%)',
+                  width: 48, height: 48, borderRadius: '50%',
+                  background: 'rgba(0,0,0,0.5)',
+                  border: '1px solid rgba(255,255,255,0.2)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  zIndex: 2, pointerEvents: 'none',
+                  opacity: 0.8,
+                }}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+              </div>
+            ))}
+
+            {/* Text testimonial cards */}
+            {textTestimonials.map((t, i) => (
+              <div key={i} style={{
+                background: 'rgba(255,255,255,0.02)',
+                border: '1px solid var(--border)',
+                borderRadius: 14,
+                padding: '28px 24px',
+                display: 'flex', flexDirection: 'column',
+                justifyContent: 'space-between',
+              }}>
                 <div>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)' }}>
-                    {t.author}
-                  </div>
-                  <div style={{ fontSize: 12, color: 'var(--muted)' }}>
-                    {t.role}
+                  <Stars />
+                  <p style={{
+                    fontSize: 14, color: 'var(--text)', lineHeight: 1.6,
+                    fontStyle: 'italic',
+                  }}>
+                    " {t.quote} "
+                  </p>
+                </div>
+                <div style={{
+                  display: 'flex', alignItems: 'center', gap: 12,
+                  marginTop: 20,
+                }}>
+                  {t.photo ? (
+                    <img src={t.photo} alt={t.author} style={{
+                      width: 36, height: 36, borderRadius: '50%',
+                      objectFit: 'cover', flexShrink: 0,
+                    }} onError={e => { e.target.style.display = 'none' }} />
+                  ) : (
+                    <div style={{
+                      width: 36, height: 36, borderRadius: '50%',
+                      background: 'rgba(34,197,94,0.15)',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      fontSize: 14, fontWeight: 800, color: 'var(--accent)',
+                      flexShrink: 0,
+                    }}>
+                      {t.author[0]}
+                    </div>
+                  )}
+                  <div>
+                    <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)' }}>
+                      {t.author}
+                    </div>
+                    <div style={{ fontSize: 11, color: 'var(--muted)' }}>
+                      {t.role}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+
+          {/* CTA button */}
+          <a href="#contato" style={{
+            display: 'block', width: '100%',
+            padding: '16px 0', borderRadius: 12,
+            border: '1px solid var(--border)',
+            textAlign: 'center',
+            color: 'var(--text)', fontSize: 14, fontWeight: 600,
+            textDecoration: 'none',
+            transition: 'all 0.3s',
+          }}
+            onMouseEnter={e => {
+              e.currentTarget.style.borderColor = 'var(--accent)'
+              e.currentTarget.style.color = 'var(--accent)'
+            }}
+            onMouseLeave={e => {
+              e.currentTarget.style.borderColor = 'var(--border)'
+              e.currentTarget.style.color = 'var(--text)'
+            }}
+          >
+            Entre em contato
+          </a>
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 900px) {
+          .testimonial-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+          }
+        }
+        @media (max-width: 600px) {
+          .testimonial-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
     </section>
   )
 }
