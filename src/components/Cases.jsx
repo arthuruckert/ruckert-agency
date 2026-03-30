@@ -343,13 +343,16 @@ export default function Cases() {
             min-height: auto !important;
           }
           .case-card > div:first-child {
-            min-height: 200px;
+            min-height: 220px;
             border-right: none !important;
             border-bottom: 1px solid var(--border);
           }
           .case-card > div:last-child {
-            padding: 24px !important;
+            padding: 20px !important;
           }
+        }
+        #cases {
+          padding: clamp(60px, 8vw, 100px) clamp(16px, 4vw, 32px) !important;
         }
       `}</style>
 

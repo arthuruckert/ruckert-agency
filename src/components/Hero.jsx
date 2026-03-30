@@ -239,13 +239,13 @@ export default function Hero() {
                 objectFit: l.round ? 'cover' : 'contain',
                 borderRadius: l.round ? '50%' : 0,
                 flexShrink: 0,
-                filter: 'grayscale(1) brightness(1.5)',
-                opacity: 0.35,
+                filter: 'grayscale(1) brightness(2)',
+                opacity: 0.6,
                 transition: 'all 0.3s ease',
               }}
               onError={e => { e.target.style.display = 'none' }}
               onMouseEnter={e => { e.currentTarget.style.filter = 'grayscale(0) brightness(1)'; e.currentTarget.style.opacity = '1' }}
-              onMouseLeave={e => { e.currentTarget.style.filter = 'grayscale(1) brightness(1.5)'; e.currentTarget.style.opacity = '0.35' }}
+              onMouseLeave={e => { e.currentTarget.style.filter = 'grayscale(1) brightness(2)'; e.currentTarget.style.opacity = '0.6' }}
             />
           ))}
         </div>

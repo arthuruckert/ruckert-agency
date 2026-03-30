@@ -1,15 +1,24 @@
 const videoTestimonials = [
   {
     vimeoId: '1176417772',
+    caption: '"De 9K para 136K seguidores"',
+    name: 'Negãozin',
+    brand: 'Creator · TikTok',
+    thumb: '/assets/img/negaozin.jpg',
+  },
+  {
+    vimeoId: '1175273058',
     caption: '"foi GAME CHANGER total"',
     name: 'Valmor Arenhart',
     brand: 'KS Metais',
+    thumb: '/assets/img/image-8-2.jpg',
   },
   {
     vimeoId: '1175273109',
     caption: '"os resultados superaram tudo"',
     name: 'Fundadora',
     brand: 'Casa Tropical',
+    thumb: '/assets/img/ct/founder_white.png',
   },
 ]
 
@@ -49,7 +58,7 @@ function Stars() {
 export default function Testimonials() {
   return (
     <section style={{
-      padding: '100px 32px',
+      padding: 'clamp(60px, 8vw, 100px) clamp(16px, 4vw, 32px)',
       borderTop: '1px solid var(--border)',
     }}>
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
@@ -77,20 +86,43 @@ export default function Testimonials() {
             gap: 16,
             marginBottom: 24,
           }} className="testimonial-grid">
+            {/* Mobile: vídeos empilhados */}
             {/* Video cards */}
             {videoTestimonials.map((v, i) => (
-              <div key={i} style={{
-                borderRadius: 14, overflow: 'hidden',
-                position: 'relative', aspectRatio: '9/14',
-                background: '#0a0a0a',
-                border: '1px solid var(--border)',
-                maxHeight: 380,
-              }}>
+              <a
+                key={i}
+                href={`https://vimeo.com/${v.vimeoId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="video-card"
+                style={{
+                  borderRadius: 14, overflow: 'hidden',
+                  position: 'relative', aspectRatio: '9/14',
+                  background: `linear-gradient(160deg, rgba(34,197,94,0.15) 0%, #0a0f0a 100%)`,
+                  border: '1px solid rgba(34,197,94,0.15)',
+                  maxHeight: 380,
+                  display: 'block',
+                  textDecoration: 'none',
+                }}
+              >
+                {/* Thumbnail (always visible, iframe loads on top on desktop) */}
+                <img
+                  src={v.thumb}
+                  alt={v.name}
+                  style={{
+                    position: 'absolute', inset: 0,
+                    width: '100%', height: '100%',
+                    objectFit: 'cover',
+                  }}
+                />
+                {/* iframe overlay — desktop only */}
                 <iframe
-                  src={`https://player.vimeo.com/video/${v.vimeoId}?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1&background=1`}
+                  className="video-iframe"
+                  src={`https://player.vimeo.com/video/${v.vimeoId}?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1&background=1&playsinline=1`}
                   style={{
                     position: 'absolute', inset: 0,
                     width: '100%', height: '100%', border: 'none',
+                    zIndex: 1,
                   }}
                   allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
                   allowFullScreen
@@ -99,36 +131,33 @@ export default function Testimonials() {
                 {/* Caption overlay */}
                 <div style={{
                   position: 'absolute', bottom: 0, left: 0, right: 0,
-                  background: 'linear-gradient(transparent, rgba(0,0,0,0.85))',
+                  background: 'linear-gradient(transparent, rgba(0,0,0,0.88))',
                   padding: '40px 16px 16px',
-                  zIndex: 2,
+                  zIndex: 3,
                 }}>
-                  <p style={{
-                    fontSize: 12, color: '#fff', fontWeight: 600,
-                    lineHeight: 1.4,
-                  }}>
+                  <p style={{ fontSize: 12, color: '#fff', fontWeight: 600, lineHeight: 1.4 }}>
                     {v.caption}
                   </p>
                   <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.5)', marginTop: 4 }}>
                     {v.name}, {v.brand}
                   </p>
                 </div>
-                {/* Play icon */}
+                {/* Play button */}
                 <div style={{
                   position: 'absolute', top: '50%', left: '50%',
                   transform: 'translate(-50%, -50%)',
-                  width: 48, height: 48, borderRadius: '50%',
-                  background: 'rgba(0,0,0,0.5)',
-                  border: '1px solid rgba(255,255,255,0.2)',
+                  width: 52, height: 52, borderRadius: '50%',
+                  background: 'rgba(0,0,0,0.55)',
+                  border: '1.5px solid rgba(255,255,255,0.25)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  zIndex: 2, pointerEvents: 'none',
-                  opacity: 0.8,
+                  zIndex: 4,
+                  backdropFilter: 'blur(4px)',
                 }}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff">
                     <path d="M8 5v14l11-7z"/>
                   </svg>
                 </div>
-              </div>
+              </a>
             ))}
 
             {/* Text testimonial cards */}
@@ -210,12 +239,13 @@ export default function Testimonials() {
       <style>{`
         @media (max-width: 900px) {
           .testimonial-grid {
-            grid-template-columns: repeat(2, 1fr) !important;
+            grid-template-columns: 1fr !important;
           }
         }
-        @media (max-width: 600px) {
-          .testimonial-grid {
-            grid-template-columns: 1fr !important;
+        /* Mobile: esconde iframe, mostra só thumbnail */
+        @media (max-width: 768px) {
+          .video-iframe {
+            display: none !important;
           }
         }
       `}</style>

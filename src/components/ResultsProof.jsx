@@ -58,8 +58,8 @@ export default function ResultsProof() {
   const [expanded, setExpanded] = useState(null)
 
   return (
-    <section style={{
-      padding: '100px 32px',
+    <section id="results" style={{
+      padding: 'clamp(60px, 8vw, 100px) clamp(16px, 4vw, 32px)',
       borderTop: '1px solid var(--border)',
     }}>
       <div style={{ maxWidth: 1000, margin: '0 auto' }}>

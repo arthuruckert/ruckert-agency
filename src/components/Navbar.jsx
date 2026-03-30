@@ -6,7 +6,6 @@ const links = [
   ['#results', 'Resultados'],
   ['/cases', 'Cases'],
   ['#process', 'Processo'],
-  ['#pricing', 'Planos'],
 ]
 
 export default function Navbar() {

@@ -17,6 +17,15 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* Mobile: desativa ScrollReveal (evita áreas pretas) */
+@media (max-width: 768px) {
+  .scroll-reveal-wrap {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 body {
   background: var(--bg);
   color: var(--text);

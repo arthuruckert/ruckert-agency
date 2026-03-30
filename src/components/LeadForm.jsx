@@ -273,7 +273,7 @@ export default function LeadForm() {
           </div>
 
           {/* RIGHT — Video testimonials */}
-          <div style={{
+          <div className="leadform-videos" style={{
             flex: '1 1 560px',
             display: 'grid',
             gridTemplateColumns: 'repeat(3, 1fr)',
@@ -639,6 +639,11 @@ export default function LeadForm() {
         @keyframes videoLightboxIn {
           from { opacity: 0; transform: scale(0.95); }
           to { opacity: 1; transform: scale(1); }
+        }
+        @media (max-width: 768px) {
+          .leadform-videos {
+            display: none !important;
+          }
         }
       `}</style>
 

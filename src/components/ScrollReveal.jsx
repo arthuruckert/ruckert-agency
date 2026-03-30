@@ -6,7 +6,7 @@ export default function ScrollReveal({
   direction = 'up', // 'up', 'left', 'right', 'none'
   distance = 40,
   duration = 0.7,
-  threshold = 0.15,
+  threshold = 0,
   once = true,
   style = {},
   className = '',
@@ -27,7 +27,7 @@ export default function ScrollReveal({
           setVisible(false)
         }
       },
-      { threshold, rootMargin: '0px 0px -40px 0px' }
+      { threshold, rootMargin: '0px 0px 0px 0px' }
     )
 
     observer.observe(el)
@@ -51,7 +51,7 @@ export default function ScrollReveal({
   return (
     <div
       ref={ref}
-      className={className}
+      className={`scroll-reveal-wrap ${className}`}
       style={{
         ...style,
         opacity: visible ? 1 : 0,
