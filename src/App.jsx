@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
+import { LanguageProvider } from './context/LanguageContext'
 import SplashIntro from './components/SplashIntro'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -89,7 +90,7 @@ export default function App() {
   }, [splashDone])
 
   return (
-    <>
+    <LanguageProvider>
       {!splashDone && !isCasesPage && <SplashIntro onComplete={handleSplashComplete} />}
 
       <div style={{
@@ -105,6 +106,6 @@ export default function App() {
 
       <AmbientSound />
       <CursorFollower />
-    </>
+    </LanguageProvider>
   )
 }

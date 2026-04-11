@@ -1,3 +1,6 @@
+import { useLanguage } from '../context/LanguageContext'
+import { translations } from '../translations'
+
 const mainServices = [
   {
     title: 'Gestao de Trafego Pago',
@@ -47,6 +50,9 @@ const cards = [
 ]
 
 export default function Services() {
+  const { lang } = useLanguage()
+  const t = translations[lang].services
+
   return (
     <section id="services" style={{
       padding: '100px 32px',
@@ -61,9 +67,9 @@ export default function Services() {
           textAlign: 'center', marginBottom: 64,
           maxWidth: 800, margin: '0 auto 64px',
         }}>
-          Solucoes para marcas que querem{' '}
-          <span style={{ color: 'var(--accent)', fontStyle: 'italic' }}>seguir crescendo</span>,
-          <span style={{ color: 'var(--muted)', fontWeight: 400 }}> mesmo em um ano desafiador.</span>
+          {t.headline1}{' '}
+          <span style={{ color: 'var(--accent)', fontStyle: 'italic' }}>{t.headlineAccent}</span>
+          <span style={{ color: 'var(--muted)', fontWeight: 400 }}>{t.headline2}</span>
         </h2>
 
         {/* 2 Main service cards side by side */}
@@ -73,7 +79,7 @@ export default function Services() {
           gap: 20,
           marginBottom: 20,
         }} className="services-main-grid">
-          {mainServices.map((s, idx) => (
+          {t.main.map((s, idx) => (
             <div key={s.title} style={{
               background: 'var(--card)',
               border: '1px solid var(--border)',
@@ -87,7 +93,7 @@ export default function Services() {
               <div style={{
                 position: 'absolute', top: 0, right: 0,
                 width: '60%', height: '100%',
-                background: `radial-gradient(ellipse at 80% 50%, ${s.accentColor},0.05) 0%, transparent 70%)`,
+                background: `radial-gradient(ellipse at 80% 50%, ${mainServices[idx]?.accentColor || 'rgba(34,197,94'},0.05) 0%, transparent 70%)`,
                 pointerEvents: 'none',
               }} />
 
@@ -158,7 +164,7 @@ export default function Services() {
                     e.currentTarget.style.transform = 'translateY(0)'
                   }}
                 >
-                  Saiba mais
+                  {t.learnMore}
                 </a>
               </div>
             </div>
@@ -208,14 +214,14 @@ export default function Services() {
               <h4 style={{
                 fontSize: 18, fontWeight: 800, letterSpacing: '-0.02em',
               }}>
-                Landing Pages de Alta Conversao
+                {t.landingPage.title}
               </h4>
             </div>
             <p style={{
               fontSize: 13, color: 'var(--muted)', lineHeight: 1.6,
               maxWidth: 600,
             }}>
-              Criamos landing pages otimizadas para captura de leads e vendas. Design focado em conversao, copy persuasiva e testes A/B — tudo integrado com suas campanhas de trafego para maximizar resultados.
+              {t.landingPage.desc}
             </p>
           </div>
           <a href="#contato" style={{
@@ -234,7 +240,7 @@ export default function Services() {
               e.currentTarget.style.color = 'var(--text)'
             }}
           >
-            Saiba mais
+            {t.learnMore}
           </a>
         </div>
 
@@ -244,7 +250,7 @@ export default function Services() {
           gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
           gap: 16,
         }}>
-          {cards.map(c => (
+          {t.cards.map((c, ci) => (
             <div key={c.title} style={{
               background: 'var(--card)',
               border: '1px solid var(--border)',
@@ -269,7 +275,7 @@ export default function Services() {
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 marginBottom: 20,
               }}>
-                {c.icon}
+                {cards[ci]?.icon}
               </div>
               <h4 style={{
                 fontSize: 18, fontWeight: 800, letterSpacing: '-0.02em',
@@ -299,7 +305,7 @@ export default function Services() {
                   e.currentTarget.style.color = 'var(--text)'
                 }}
               >
-                {c.cta || 'Saiba mais'}
+                {c.cta || t.learnMore}
               </a>
             </div>
           ))}

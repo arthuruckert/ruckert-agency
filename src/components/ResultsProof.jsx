@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { useLanguage } from '../context/LanguageContext'
+import { translations } from '../translations'
 
 const cases = [
   {
@@ -56,6 +58,8 @@ const cases = [
 
 export default function ResultsProof() {
   const [expanded, setExpanded] = useState(null)
+  const { lang } = useLanguage()
+  const t = translations[lang].resultsProof
 
   return (
     <section id="results" style={{
@@ -69,20 +73,20 @@ export default function ResultsProof() {
             fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase',
             color: 'var(--muted)', marginBottom: 16,
           }}>
-            Prova real
+            {t.label}
           </p>
           <h2 style={{
             fontSize: 'clamp(32px, 4vw, 48px)', fontWeight: 800,
             letterSpacing: '-0.03em',
           }}>
-            Prints direto do{' '}
+            {t.headline.split('Meta Ads Manager.')[0]}
             <span style={{ color: 'var(--accent)' }}>Meta Ads Manager.</span>
           </h2>
           <p style={{
             fontSize: 15, color: 'var(--muted)', lineHeight: 1.6,
             marginTop: 16,
           }}>
-            Sem edição, sem filtro. Resultados reais de campanhas reais.
+            {t.sub}
           </p>
         </div>
 

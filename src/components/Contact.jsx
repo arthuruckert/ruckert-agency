@@ -1,6 +1,12 @@
+import { useLanguage } from '../context/LanguageContext'
+import { translations } from '../translations'
+
 const MAILTO = 'mailto:pe.ruckert@gmail.com?subject=Proposta%20%C2%B7%20Meta%20Ads&body=Olá%20equipe%20Rückert%2C%0A%0AGostaria%20de%20conversar%20sobre%20um%20projeto.%0A%0AMeu%20nome%3A%0AMinha%20empresa%3A%0ADescrição%3A%0A%0AAguardo%20retorno!'
 
 export default function Contact() {
+  const { lang } = useLanguage()
+  const t = translations[lang].contact
+
   return (
     <section id="contact" style={{
       padding: '120px 32px',
@@ -10,20 +16,19 @@ export default function Contact() {
       <div style={{ maxWidth: 640, margin: '0 auto' }}>
 
         <p style={{ fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: 24 }}>
-          Próximo passo
+          {t.label}
         </p>
 
         <h2 style={{
           fontSize: 'clamp(36px, 5vw, 64px)', fontWeight: 900,
           letterSpacing: '-0.04em', lineHeight: 1.05, marginBottom: 24,
         }}>
-          Vamos{' '}
-          <span style={{ color: 'var(--accent)' }}>conversar.</span>
+          {t.headline1}{' '}
+          <span style={{ color: 'var(--accent)' }}>{t.headlineAccent}</span>
         </h2>
 
         <p style={{ fontSize: 16, color: 'var(--muted)', lineHeight: 1.6, marginBottom: 48 }}>
-          Se você está investindo em tráfego pago e não vendo o retorno esperado,
-          nossa equipe sabe onde está o problema. Conversa rápida, sem compromisso.
+          {t.desc}
         </p>
 
         <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -43,7 +48,7 @@ export default function Contact() {
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
               <polyline points="22,6 12,13 2,6"/>
             </svg>
-            Enviar e-mail
+            {t.email}
           </a>
           <a
             href="https://instagram.com/ruckert_"

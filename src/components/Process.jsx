@@ -1,3 +1,6 @@
+import { useLanguage } from '../context/LanguageContext'
+import { translations } from '../translations'
+
 const steps = [
   {
     num: '01',
@@ -42,6 +45,9 @@ const steps = [
 ]
 
 export default function Process() {
+  const { lang } = useLanguage()
+  const t = translations[lang].process
+
   return (
     <section id="process" style={{
       padding: '100px 32px',
@@ -83,15 +89,15 @@ export default function Process() {
 
         <div style={{ marginBottom: 64 }}>
           <p style={{ fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: 16 }}>
-            Como trabalhamos
+            {t.label}
           </p>
           <h2 style={{ fontSize: 'clamp(32px, 4vw, 48px)', fontWeight: 700, letterSpacing: '-0.03em' }}>
-            Sem achismo. Sem promessa vazia.
+            {t.headline}
           </h2>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16 }}>
-          {steps.map((s) => (
+          {t.steps.map((s, i) => (
             <div key={s.num} style={{
               padding: '36px 28px',
               border: '1px solid rgba(255,255,255,0.06)',
@@ -122,13 +128,13 @@ export default function Process() {
                   border: '1px solid rgba(255,255,255,0.06)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                 }}>
-                  {s.icon}
+                  {steps[i]?.icon}
                 </div>
                 <span style={{
                   fontSize: 11, fontWeight: 600, letterSpacing: '0.15em',
                   color: 'var(--accent)', opacity: 0.7,
                 }}>
-                  {s.num}
+                  {steps[i]?.num}
                 </span>
               </div>
               <h3 style={{ fontSize: 20, fontWeight: 700, letterSpacing: '-0.02em', marginBottom: 12 }}>{s.title}</h3>

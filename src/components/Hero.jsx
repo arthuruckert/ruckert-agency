@@ -1,3 +1,6 @@
+import { useLanguage } from '../context/LanguageContext'
+import { translations } from '../translations'
+
 const MAILTO = 'mailto:pe.ruckert@gmail.com?subject=Proposta%20%C2%B7%20Meta%20Ads&body=Olá%20equipe%20Rückert%2C%0A%0AGostaria%20de%20conversar%20sobre%20um%20projeto.%0A%0AMeu%20nome%3A%0AMinha%20empresa%3A%0ADescrição%3A%0A%0AAguardo%20retorno!'
 
 const heroLogos = [
@@ -26,6 +29,9 @@ const heroLogos = [
 ]
 
 export default function Hero() {
+  const { lang } = useLanguage()
+  const t = translations[lang].hero
+
   return (
     <section className="scanlines" style={{
       minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
@@ -104,7 +110,7 @@ export default function Hero() {
           }}>
             <span className="pulse-green" style={{ width: 6, height: 6, borderRadius: '50%', background: '#22c55e', display: 'inline-block' }} />
             <span style={{ fontSize: 11, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(34,197,94,0.8)', fontWeight: 500 }}>
-              Vagas abertas para novos parceiros
+              {t.badge}
             </span>
           </div>
 
@@ -113,8 +119,8 @@ export default function Hero() {
             lineHeight: 1.0, letterSpacing: '-0.04em', color: 'var(--text)',
             marginBottom: 28,
           }}>
-            Unimos <span className="glow-text" style={{ color: 'var(--accent)', fontStyle: 'italic' }}>engenharia de dados</span> e{' '}
-            <span className="glow-text" style={{ color: 'var(--accent)', fontStyle: 'italic' }}>trafego pago</span> para gerar crescimento previsivel.
+            {t.headline1} <span className="glow-text" style={{ color: 'var(--accent)', fontStyle: 'italic' }}>{t.headlineAccent1}</span> {t.headline2}{' '}
+            <span className="glow-text" style={{ color: 'var(--accent)', fontStyle: 'italic' }}>{t.headlineAccent2}</span> {t.headline3}
           </h1>
 
           <p style={{
@@ -122,8 +128,8 @@ export default function Hero() {
             lineHeight: 1.7, maxWidth: 600, marginBottom: 48,
             fontWeight: 300,
           }}>
-            <strong style={{ color: 'var(--text)', fontWeight: 600 }}>150+ marcas atendidas no Brasil, EUA e Europa.</strong>{' '}
-            Geracao de leads qualificados com Meta Ads para B2B, e-commerce e SaaS — com custo controlado e resultado rastreavel.
+            <strong style={{ color: 'var(--text)', fontWeight: 600 }}>{t.sub1}</strong>{' '}
+            {t.sub2}
           </p>
 
           <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
@@ -137,7 +143,7 @@ export default function Hero() {
               onMouseEnter={e => { e.target.style.boxShadow = '0 0 30px rgba(34,197,94,0.35)'; e.target.style.transform = 'translateY(-1px)' }}
               onMouseLeave={e => { e.target.style.boxShadow = '0 0 20px rgba(34,197,94,0.2)'; e.target.style.transform = 'translateY(0)' }}
             >
-              Ver cases →
+              {t.ctaPrimary}
             </a>
             <a href={MAILTO} style={{
               border: '1px solid var(--border)', color: 'var(--muted)',
@@ -148,7 +154,7 @@ export default function Hero() {
               onMouseEnter={e => { e.target.style.color = 'var(--text)'; e.target.style.borderColor = 'rgba(255,255,255,0.2)'; }}
               onMouseLeave={e => { e.target.style.color = 'var(--muted)'; e.target.style.borderColor = 'var(--border)'; }}
             >
-              Falar com a equipe
+              {t.ctaSecondary}
             </a>
           </div>
 
@@ -198,7 +204,7 @@ export default function Hero() {
                 </div>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: 'var(--muted)' }}>
-                <span>Trusted by <span style={{ color: 'var(--text)', fontWeight: 700 }}>150+ brands</span></span>
+                <span>{t.trust} <span style={{ color: 'var(--text)', fontWeight: 700 }}>{t.trustBrands}</span></span>
                 <span style={{ color: 'var(--border)' }}>|</span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none">

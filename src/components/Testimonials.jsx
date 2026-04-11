@@ -1,3 +1,6 @@
+import { useLanguage } from '../context/LanguageContext'
+import { translations } from '../translations'
+
 const videoTestimonials = [
   {
     vimeoId: '1176417772',
@@ -56,6 +59,9 @@ function Stars() {
 }
 
 export default function Testimonials() {
+  const { lang } = useLanguage()
+  const t = translations[lang].testimonials
+
   return (
     <section style={{
       padding: 'clamp(60px, 8vw, 100px) clamp(16px, 4vw, 32px)',
@@ -69,7 +75,7 @@ export default function Testimonials() {
           fontWeight: 400, letterSpacing: '-0.02em',
           textAlign: 'center', marginBottom: 56,
         }}>
-          O que nossos <strong style={{ fontWeight: 900, fontStyle: 'italic' }}>parceiros</strong> estao dizendo
+          {t.label.split('parceiros')[0]}<strong style={{ fontWeight: 900, fontStyle: 'italic' }}>{lang === 'pt' ? 'parceiros' : 'partners'}</strong>{t.label.split(lang === 'pt' ? 'parceiros' : 'partners')[1]}
         </h2>
 
         {/* Big container card */}
@@ -231,7 +237,7 @@ export default function Testimonials() {
               e.currentTarget.style.color = 'var(--text)'
             }}
           >
-            Entre em contato
+            {t.cta}
           </a>
         </div>
       </div>

@@ -1,0 +1,353 @@
+export const translations = {
+  pt: {
+    navbar: {
+      links: [
+        ['#services', 'Serviços'],
+        ['#results', 'Resultados'],
+        ['/cases', 'Cases'],
+        ['#process', 'Processo'],
+      ],
+      cta: 'Trabalhar juntos',
+      ctaMobile: 'Diagnóstico Gratuito →',
+    },
+    hero: {
+      badge: 'Vagas abertas para novos parceiros',
+      headline1: 'Unimos',
+      headlineAccent1: 'engenharia de dados',
+      headline2: 'e',
+      headlineAccent2: 'trafego pago',
+      headline3: 'para gerar crescimento previsivel.',
+      sub1: '150+ marcas atendidas no Brasil, EUA e Europa.',
+      sub2: 'Geracao de leads qualificados com Meta Ads para B2B, e-commerce e SaaS — com custo controlado e resultado rastreavel.',
+      ctaPrimary: 'Ver cases →',
+      ctaSecondary: 'Falar com a equipe',
+      trust: 'Trusted by',
+      trustBrands: '150+ brands',
+    },
+    services: {
+      headline1: 'Solucoes para marcas que querem',
+      headlineAccent: 'seguir crescendo',
+      headline2: ', mesmo em um ano desafiador.',
+      learnMore: 'Saiba mais',
+      main: [
+        {
+          title: 'Gestao de Trafego Pago',
+          subtitle: '(Engenharia de Performance)',
+          desc: 'Estruturamos e gerenciamos suas campanhas Meta Ads com foco total em geracao de leads qualificados. Analisamos sua operacao, tracamos um plano estrategico sob medida e oferecemos suporte direto para escalar seus resultados.',
+          bullets: [
+            'Campanhas de formulario e conversao otimizadas',
+            'Equipe especialista em Meta Ads e lead gen',
+            'Gestao orientada a indicadores de negocio',
+          ],
+        },
+        {
+          title: 'Social Media',
+          subtitle: '(Gestao Estrategica de Redes)',
+          desc: 'Construimos presenca digital que gera autoridade, engajamento e demanda organica. Planejamento de conteudo, identidade visual e posicionamento — tudo alinhado com a estrategia de performance.',
+          bullets: [
+            'Planejamento editorial e calendario de conteudo',
+            'Criacao de posts, stories e reels estrategicos',
+            'Posicionamento de marca e autoridade no nicho',
+          ],
+        },
+      ],
+      landingPage: {
+        title: 'Landing Pages de Alta Conversao',
+        desc: 'Criamos landing pages otimizadas para captura de leads e vendas. Design focado em conversao, copy persuasiva e testes A/B — tudo integrado com suas campanhas de trafego para maximizar resultados.',
+      },
+      cards: [
+        {
+          title: 'Workshop de Criativos',
+          desc: 'Aprenda a criar anuncios que realmente convertem — com conteudo estrategico, criativos que vendem e um funil de comunicacao otimizado para escalar resultados.',
+          cta: 'Acesse agora',
+        },
+        {
+          title: 'CRM e Automacoes',
+          desc: 'LTV e rei. Retencao e a chave. Implementamos e operamos automacoes inteligentes para qualificar leads, nutrir contatos e aumentar conversao.',
+        },
+      ],
+    },
+    bigNumbers: {
+      brands: 'Marcas impulsionadas',
+      invested: 'Investidos em anuncios',
+      managed: 'Gerenciados em ads por mes',
+      metaDesc: 'Reconhecidos pela Meta como parceiro estrategico, com acesso a recursos exclusivos e boas praticas validadas.',
+    },
+    process: {
+      label: 'Como trabalhamos',
+      headline: 'Sem achismo. Sem promessa vazia.',
+      steps: [
+        {
+          title: 'Diagnóstico',
+          desc: 'Entendemos seu produto, mercado e histórico de campanhas. Identificamos onde o dinheiro está sendo desperdiçado.',
+        },
+        {
+          title: 'Estratégia',
+          desc: 'Montamos a estrutura de funil, definimos públicos e planejamos criativos com base em dados — não em feeling.',
+        },
+        {
+          title: 'Execução',
+          desc: 'Lançamos, testamos e otimizamos continuamente. Cada real investido tem propósito e rastreamento.',
+        },
+        {
+          title: 'Escala',
+          desc: 'Com o que funciona validado, escalamos com consistência. Sem quebrar o que está funcionando.',
+        },
+      ],
+    },
+    contact: {
+      label: 'Próximo passo',
+      headline1: 'Vamos',
+      headlineAccent: 'conversar.',
+      desc: 'Se você está investindo em tráfego pago e não vendo o retorno esperado, nossa equipe sabe onde está o problema. Conversa rápida, sem compromisso.',
+      email: 'Enviar e-mail',
+    },
+    footer: {
+      copy: '© {year} Rückert',
+    },
+    caseChart: {
+      beforeLabel: 'Antes',
+      afterLabel: 'Depois',
+      beforeValue: '$11/lead',
+      afterValue: '$1,50–$2/lead',
+      badge: 'Gastava $11/lead. Chegamos a $1,50–$2,24/lead com 381 leads qualificados',
+      month: 'MÊS',
+    },
+    leadForm: {
+      label: 'Diagnóstico gratuito',
+      headline: 'Quer destravar resultados com tráfego pago?',
+      sub: 'Preencha os dados e conte sua situação',
+      fields: {
+        name: 'Nome completo',
+        email: 'Seu melhor E-mail',
+        whatsapp: 'Seu WhatsApp',
+        niche: 'Nicho',
+        revenue: 'Faturamento',
+        message: 'Conte-nos um pouco sobre sua situação atual...',
+      },
+      submit: 'Enviar respostas →',
+      success: 'Respostas recebidas!',
+      viewCase: 'Ver case',
+    },
+    testimonials: {
+      label: 'O que nossos parceiros estão dizendo',
+      cta: 'Entre em contato',
+    },
+    resultsProof: {
+      label: 'Prova real',
+      headline: 'Prints direto do Meta Ads Manager.',
+      sub: 'Sem edição, sem filtro. Resultados reais de campanhas reais.',
+    },
+    expertiseBar: {
+      headline: 'Seu negocio na mao de quem entende.',
+      sub: 'Nosso time reune especialistas em marketing e performance com experiencia em marcas B2B, e-commerce e SaaS — nos EUA, Europa e Brasil.',
+      sub2: 'Atendemos marcas nichadas com metodologia propria, estrutura de funil e criativos validados por dados.',
+      tags: [
+        'Gestao de trafego orientada por performance',
+        'Analise interna de dados',
+        'Pesquisa de mercado',
+        'Criativos testados',
+        'Funil completo',
+        'Escala internacional',
+      ],
+    },
+    demoCall: {
+      label: 'Como trabalhamos',
+      headline1: 'Sem achismo.',
+      headlineAccent: 'Sem promessa vazia.',
+      ctaHeadline1: 'Agende seu',
+      ctaHeadlineAccent: 'diagnóstico gratuito.',
+      ctaDesc: 'Analisamos sua conta Meta Ads, identificamos onde está vazando budget e mostramos os próximos passos para reduzir CPL e escalar com previsibilidade.',
+      cta: 'QUERO MEU DIAGNÓSTICO →',
+      idealTitle: 'Ideal para:',
+      idealFor: [
+        'Empresas que investem R$5K+ por mês em tráfego pago',
+        'Negócios B2B, SaaS ou e-commerce que dependem de leads',
+        'Marcas cansadas de CPL alto e leads frios',
+        'Empresas prontas para escalar com previsibilidade',
+      ],
+      steps: [
+        { num: '01', title: 'Diagnóstico', desc: 'Identificamos onde o dinheiro está sendo desperdiçado.' },
+        { num: '02', title: 'Estratégia', desc: 'Estrutura de funil, públicos e criativos com base em dados.' },
+        { num: '03', title: 'Execução', desc: 'Lançamos, testamos e otimizamos continuamente.' },
+        { num: '04', title: 'Escala', desc: 'Validado, escalamos sem quebrar o que funciona.' },
+      ],
+    },
+  },
+
+  en: {
+    navbar: {
+      links: [
+        ['#services', 'Services'],
+        ['#results', 'Results'],
+        ['/cases', 'Cases'],
+        ['#process', 'Process'],
+      ],
+      cta: 'Work together',
+      ctaMobile: 'Free Audit →',
+    },
+    hero: {
+      badge: 'Now accepting new partners',
+      headline1: 'We combine',
+      headlineAccent1: 'data engineering',
+      headline2: 'and',
+      headlineAccent2: 'paid traffic',
+      headline3: 'to generate predictable growth.',
+      sub1: '150+ brands served in Brazil, the US, and Europe.',
+      sub2: 'Qualified lead generation with Meta Ads for B2B, e-commerce, and SaaS — with controlled costs and trackable results.',
+      ctaPrimary: 'View cases →',
+      ctaSecondary: 'Talk to the team',
+      trust: 'Trusted by',
+      trustBrands: '150+ brands',
+    },
+    services: {
+      headline1: 'Solutions for brands that want to',
+      headlineAccent: 'keep growing',
+      headline2: ', even in a challenging year.',
+      learnMore: 'Learn more',
+      main: [
+        {
+          title: 'Paid Traffic Management',
+          subtitle: '(Performance Engineering)',
+          desc: 'We structure and manage your Meta Ads campaigns with a full focus on qualified lead generation. We analyze your operation, build a custom strategic plan, and provide direct support to scale your results.',
+          bullets: [
+            'Optimized lead form and conversion campaigns',
+            'Team specialized in Meta Ads and lead gen',
+            'Management driven by business KPIs',
+          ],
+        },
+        {
+          title: 'Social Media',
+          subtitle: '(Strategic Network Management)',
+          desc: 'We build a digital presence that generates authority, engagement, and organic demand. Content planning, visual identity, and positioning — all aligned with your performance strategy.',
+          bullets: [
+            'Editorial planning and content calendar',
+            'Strategic posts, stories, and reels creation',
+            'Brand positioning and niche authority',
+          ],
+        },
+      ],
+      landingPage: {
+        title: 'High-Converting Landing Pages',
+        desc: 'We build landing pages optimized for lead capture and sales. Conversion-focused design, persuasive copy, and A/B testing — fully integrated with your traffic campaigns to maximize results.',
+      },
+      cards: [
+        {
+          title: 'Creative Workshop',
+          desc: 'Learn how to create ads that actually convert — with strategic content, high-performing creatives, and an optimized communication funnel to scale results.',
+          cta: 'Access now',
+        },
+        {
+          title: 'CRM & Automations',
+          desc: 'LTV is king. Retention is the key. We implement and operate intelligent automations to qualify leads, nurture contacts, and increase conversion rates.',
+        },
+      ],
+    },
+    bigNumbers: {
+      brands: 'Brands driven',
+      invested: 'Invested in ads',
+      managed: 'Managed in ads per month',
+      metaDesc: 'Recognized by Meta as a strategic partner, with access to exclusive resources and validated best practices.',
+    },
+    process: {
+      label: 'How we work',
+      headline: 'No guessing. No empty promises.',
+      steps: [
+        {
+          title: 'Diagnosis',
+          desc: 'We understand your product, market, and campaign history. We identify exactly where money is being wasted.',
+        },
+        {
+          title: 'Strategy',
+          desc: 'We build the funnel structure, define audiences, and plan creatives based on data — not gut feeling.',
+        },
+        {
+          title: 'Execution',
+          desc: 'We launch, test, and continuously optimize. Every dollar invested has a purpose and is tracked.',
+        },
+        {
+          title: 'Scale',
+          desc: 'Once what works is validated, we scale consistently — without breaking what\'s already working.',
+        },
+      ],
+    },
+    contact: {
+      label: 'Next step',
+      headline1: "Let's",
+      headlineAccent: 'talk.',
+      desc: "If you're investing in paid traffic and not seeing the expected return, our team knows where the problem is. Quick conversation, no commitment.",
+      email: 'Send an email',
+    },
+    footer: {
+      copy: '© {year} Rückert',
+    },
+    caseChart: {
+      beforeLabel: 'Before',
+      afterLabel: 'After',
+      beforeValue: '$11/lead',
+      afterValue: '$1.50–$2/lead',
+      badge: 'Was spending $11/lead. We reached $1.50–$2.24/lead with 381 qualified leads',
+      month: 'MONTH',
+    },
+    leadForm: {
+      label: 'Free audit',
+      headline: 'Want to unlock results with paid traffic?',
+      sub: 'Fill in your details and tell us your situation',
+      fields: {
+        name: 'Full name',
+        email: 'Your best email',
+        whatsapp: 'Your WhatsApp',
+        niche: 'Niche',
+        revenue: 'Revenue',
+        message: 'Tell us a bit about your current situation...',
+      },
+      submit: 'Send answers →',
+      success: 'Answers received!',
+      viewCase: 'View case',
+    },
+    testimonials: {
+      label: 'What our partners are saying',
+      cta: 'Get in touch',
+    },
+    resultsProof: {
+      label: 'Real proof',
+      headline: 'Screenshots straight from Meta Ads Manager.',
+      sub: 'No editing, no filters. Real results from real campaigns.',
+    },
+    expertiseBar: {
+      headline: 'Your business in the hands of people who get it.',
+      sub: 'Our team brings together marketing and performance specialists with experience in B2B, e-commerce, and SaaS brands — across the US, Europe, and Brazil.',
+      sub2: 'We serve niche brands with our own methodology, full funnel structure, and data-validated creatives.',
+      tags: [
+        'Performance-driven traffic management',
+        'In-house data analysis',
+        'Market research',
+        'Tested creatives',
+        'Full funnel',
+        'International scale',
+      ],
+    },
+    demoCall: {
+      label: 'How we work',
+      headline1: 'No guessing.',
+      headlineAccent: 'No empty promises.',
+      ctaHeadline1: 'Schedule your',
+      ctaHeadlineAccent: 'free diagnosis.',
+      ctaDesc: 'We analyze your Meta Ads account, identify where budget is leaking, and show you the next steps to reduce CPL and scale with predictability.',
+      cta: 'GET MY FREE DIAGNOSIS →',
+      idealTitle: 'Ideal for:',
+      idealFor: [
+        'Companies investing $1K+ per month in paid traffic',
+        'B2B, SaaS, or e-commerce businesses that depend on leads',
+        'Brands tired of high CPL and cold leads',
+        'Companies ready to scale with predictability',
+      ],
+      steps: [
+        { num: '01', title: 'Diagnosis', desc: 'We identify exactly where money is being wasted.' },
+        { num: '02', title: 'Strategy', desc: 'Funnel structure, audiences, and data-driven creatives.' },
+        { num: '03', title: 'Execution', desc: 'We launch, test, and continuously optimize.' },
+        { num: '04', title: 'Scale', desc: 'Validated, we scale without breaking what works.' },
+      ],
+    },
+  },
+}

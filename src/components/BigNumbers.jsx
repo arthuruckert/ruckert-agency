@@ -1,4 +1,9 @@
+import { useLanguage } from '../context/LanguageContext'
+import { translations } from '../translations'
+
 export default function BigNumbers() {
+  const { lang } = useLanguage()
+  const t = translations[lang].bigNumbers
   return (
     <section style={{
       padding: '80px 32px',
@@ -32,7 +37,7 @@ export default function BigNumbers() {
             color: 'var(--muted)',
             fontWeight: 400,
           }}>
-            Marcas impulsionadas
+            {t.brands}
           </p>
         </div>
 
@@ -58,7 +63,7 @@ export default function BigNumbers() {
             color: 'var(--muted)',
             fontWeight: 400,
           }}>
-            Investidos em anuncios
+            {t.invested}
           </p>
         </div>
 
@@ -84,7 +89,7 @@ export default function BigNumbers() {
             color: 'var(--muted)',
             fontWeight: 400,
           }}>
-            Gerenciados em ads por mes
+            {t.managed}
           </p>
         </div>
 
@@ -130,7 +135,7 @@ export default function BigNumbers() {
             color: 'var(--muted)',
             lineHeight: 1.6,
           }}>
-            Reconhecidos pela Meta como parceiro estrategico, com acesso a recursos exclusivos e boas praticas validadas.
+            {t.metaDesc}
           </p>
         </div>
       </div>

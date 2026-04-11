@@ -1,3 +1,6 @@
+import { useLanguage } from '../context/LanguageContext'
+import { translations } from '../translations'
+
 const MAILTO = 'mailto:pe.ruckert@gmail.com?subject=Diagnóstico%20Gratuito%20%C2%B7%20Lead%20Gen&body=Olá%20equipe%20Rückert%2C%0A%0AQuero%20agendar%20meu%20diagnóstico%20gratuito.%0A%0AMeu%20nome%3A%0AMinha%20empresa%3A%0AInvestimento%20atual%20em%20ads%3A%0A%0AAguardo%20retorno!'
 
 const steps = [
@@ -15,6 +18,9 @@ const idealFor = [
 ]
 
 export default function DemoCall() {
+  const { lang } = useLanguage()
+  const t = translations[lang].demoCall
+
   return (
     <section id="process" style={{
       padding: '100px 32px',
@@ -40,14 +46,14 @@ export default function DemoCall() {
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: 56 }}>
           <p style={{ fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: 16 }}>
-            Como trabalhamos
+            {t.label}
           </p>
           <h2 style={{
             fontSize: 'clamp(32px, 4vw, 48px)', fontWeight: 800,
             letterSpacing: '-0.03em',
           }}>
-            Sem achismo.{' '}
-            <span style={{ color: 'var(--accent)' }}>Sem promessa vazia.</span>
+            {t.headline1}{' '}
+            <span style={{ color: 'var(--accent)' }}>{t.headlineAccent}</span>
           </h2>
         </div>
 
@@ -60,7 +66,7 @@ export default function DemoCall() {
           borderRadius: 16,
           overflow: 'hidden',
         }} className="steps-grid">
-          {steps.map((s, i) => (
+          {t.steps.map((s, i) => (
             <div key={s.num} style={{
               padding: '28px 24px',
               background: 'rgba(255,255,255,0.02)',
@@ -110,14 +116,14 @@ export default function DemoCall() {
               letterSpacing: '-0.03em', lineHeight: 1.1,
               marginBottom: 20,
             }}>
-              Agende seu{' '}
-              <span style={{ color: 'var(--accent)' }}>diagnóstico gratuito.</span>
+              {t.ctaHeadline1}{' '}
+              <span style={{ color: 'var(--accent)' }}>{t.ctaHeadlineAccent}</span>
             </h3>
             <p style={{
               fontSize: 14, color: 'var(--muted)', lineHeight: 1.7,
               marginBottom: 32,
             }}>
-              Analisamos sua conta Meta Ads, identificamos onde está vazando budget e mostramos os próximos passos para reduzir CPL e escalar com previsibilidade.
+              {t.ctaDesc}
             </p>
             <a
               href="#contato"
@@ -137,7 +143,7 @@ export default function DemoCall() {
               onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 0 30px rgba(34,197,94,0.3)'; e.currentTarget.style.transform = 'translateY(-1px)' }}
               onMouseLeave={e => { e.currentTarget.style.boxShadow = '0 0 20px rgba(34,197,94,0.15)'; e.currentTarget.style.transform = 'translateY(0)' }}
             >
-              QUERO MEU DIAGNÓSTICO →
+              {t.cta}
             </a>
           </div>
 
@@ -152,10 +158,10 @@ export default function DemoCall() {
               fontSize: 15, fontWeight: 800, letterSpacing: '-0.01em',
               marginBottom: 24, color: 'var(--text)',
             }}>
-              Ideal para:
+              {t.idealTitle}
             </h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-              {idealFor.map((item, i) => (
+              {t.idealFor.map((item, i) => (
                 <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
                   <div style={{
                     minWidth: 20, height: 20, borderRadius: '50%',
